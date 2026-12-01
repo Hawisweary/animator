@@ -19,3 +19,7 @@ grading/report.mjs.log
 # app, and their directory name starts with an underscore, which GitHub Pages'
 # Jekyll would skip anyway.
 build/dev/javascript/*/_gleam_artefacts/
+
+# A symlink Gleam leaves in the build output. GitHub Pages refuses to build a
+# site that contains symlinks, and the browser never loads this one.
+build/dev/javascript/lustre/priv
