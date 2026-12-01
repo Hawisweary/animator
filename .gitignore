@@ -1,0 +1,21 @@
+# Gleam build artifacts. build/dev/javascript is NOT ignored: index.html loads
+# the app from there, so the deployed site needs it.
+build/packages/
+build/lsp/
+build/*.lock
+
+# Course bundles and local grading output.
+*.zip
+grading/report.mjs.log
+.server_logs
+.provenance
+.provenance-manifest
+
+# Editor and OS cruft.
+.vscode/
+.DS_Store
+
+# Gleam's compile caches inside the kept build output: not needed to run the
+# app, and their directory name starts with an underscore, which GitHub Pages'
+# Jekyll would skip anyway.
+build/dev/javascript/*/_gleam_artefacts/

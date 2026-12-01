@@ -1,0 +1,41 @@
+Colour and curves: giving the user control of colour, and giving the language
+shapes that bend.
+
+I wanted to draw a cat. The starting app could not: it draws in one fixed
+colour and knows only straight lines, so a cat would have been a grey stick
+figure. Getting a round orange head with pink whiskers and a curling tail
+needed two things the language did not have, and those two things became my
+extension. The "cat" example in the drawing library is the result, and dragging
+the shape slider recolours the whole animal at once.
+
+Colour. The interpreter's Value type has no strings, so a colour cannot be
+written as "#ff0000". Instead every colourable shape carries an Int hue, 0-359
+around the colour wheel, which render.gleam turns into an hsl() string with
+fixed saturation and lightness, so any hue stays legible on the dark canvas.
+Hues wrap, so 400 and -60 are still valid. What makes an integer hue better
+than a string here is that it is a number the user's own code can compute:
+writing i * 30 inside a recursive function sweeps a drawing through the
+spectrum. The cat uses this to tie all three of its colours to one slider
+expression, so fur, eyes and nose shift together and keep their relationship.
+
+Shapes. The canvas renderer only draws polylines, so rather than teach it new
+primitives, each new shape is sampled into a list of points inside
+render.gleam. The shapes are ColorLine(start, end, hue), Circle(center, radius,
+hue), Arc(center, radius, from, to, hue), Polygon(center, radius, sides, hue),
+and Curve(start, control, end, hue), a quadratic bezier bent towards its
+control point. Angles are degrees, so like hues they are integers the user can
+compute with. Because gleam/float has no trigonometry, I added src/math_ffi.mjs
+to expose sin and cos.
+
+Three of the shapes turned out to be the same function. A circle is an arc
+swept the whole way round, and a regular polygon is that same sweep sampled at
+only as many points as it has sides, starting from the top. So Circle, Arc and
+Polygon all call one arc_points helper and differ only in their arguments,
+which is why a polygon's corners land exactly on the circle that a Circle of
+the same radius draws. Only Curve needs sampling of its own. Starting the sweep
+at the top is also what makes a three-sided Polygon point upwards, which is how
+the cat gets its ears for free.
+
+Each shape stays one Path however many points it holds, so a drawing full of
+circles sits far inside limits.path_limit. A Polygon is capped at 200 sides,
+since past that its points cost more on every frame than they show.
