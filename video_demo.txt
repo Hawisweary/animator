@@ -1,0 +1,50 @@
+fn draw(shape_slider: Int) -> List(Path) {
+  let arms = 6 + shape_slider / 12
+  list.flatten([
+    core(0),
+    petals(0, arms),
+    orbit(0, arms),
+  ])
+}
+
+fn core(i: Int) -> List(Path) {
+  case i == 6 {
+    True -> []
+    False -> [
+      Path(Polygon(Point(0, 0), 40 + i * 26, 3 + i, i * 30), i * 3, i * 3 + 12, 3),
+      ..core(i + 1)
+    ]
+  }
+}
+
+fn petals(i: Int, arms: Int) -> List(Path) {
+  case i == arms {
+    True -> []
+    False -> {
+      let a = i * 360 / arms
+      [
+        Path(Curve(at(a, 180), at(a + 30, 330), at(a, 450), 200 + i * 18), 20 + i * 2, 36 + i * 2, 4),
+        Path(Curve(at(a, 180), at(a - 30, 330), at(a, 450), 200 + i * 18), 20 + i * 2, 36 + i * 2, 4),
+        ..petals(i + 1, arms)
+      ]
+    }
+  }
+}
+
+fn orbit(i: Int, arms: Int) -> List(Path) {
+  case i == arms {
+    True -> []
+    False -> {
+      let a = i * 360 / arms + 180 / arms
+      [
+        Path(Circle(at(a, 400), 30, 40 + i * 18), 40 + i, 48 + i, 3),
+        Path(Arc(Point(0, 0), 470, a - 14, a + 14, 40 + i * 18), 50 + i, 58 + i, 2),
+        ..orbit(i + 1, arms)
+      ]
+    }
+  }
+}
+
+fn at(degrees: Int, radius: Int) -> Point {
+  Point(radius * cos(degrees) / 1000, radius * sin(degrees) / 1000)
+}

@@ -18,6 +18,14 @@ writing i * 30 inside a recursive function sweeps a drawing through the
 spectrum. The cat uses this to tie all three of its colours to one slider
 expression, so fur, eyes and nose shift together and keep their relationship.
 
+Polar coordinates. The language had no trigonometry, so user code could place
+things on a line but not around a circle. Since the renderer needed sin and cos
+anyway, I bound them as built-ins in fixed point: cos(degrees) and sin(degrees)
+return the value scaled by 1000, and writing radius * cos(angle) / 1000 turns
+an angle into a coordinate. Integers again, so an angle can be computed the
+same way a hue can. This is what lets a recursive function lay its results out
+around a ring, which is how the demo drawing builds a mandala.
+
 Shapes. The canvas renderer only draws polylines, so rather than teach it new
 primitives, each new shape is sampled into a list of points inside
 render.gleam. The shapes are ColorLine(start, end, hue), Circle(center, radius,

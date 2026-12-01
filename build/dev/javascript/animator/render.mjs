@@ -1,4 +1,5 @@
 //# sourceMappingURL=render.mjs.map
+import * as $float from "../gleam_stdlib/gleam/float.mjs";
 import * as $int from "../gleam_stdlib/gleam/int.mjs";
 import {
   setDrawing as set_drawing,
@@ -195,4 +196,26 @@ export function render_path(path, color) {
       path.end,
     );
   }
+}
+
+function radians(degrees) {
+  return (($int.to_float(degrees) * pi)) / 180.0;
+}
+
+function scaled(x) {
+  return $float.round(x * 1000.0);
+}
+
+/**
+ * The cosine of an angle in degrees, scaled by 1000 and rounded.
+ */
+export function cos_degrees(degrees) {
+  return scaled(cos(radians(degrees)));
+}
+
+/**
+ * The sine of an angle in degrees, scaled by 1000 and rounded.
+ */
+export function sin_degrees(degrees) {
+  return scaled(sin(radians(degrees)));
 }

@@ -20,6 +20,7 @@ import gleam/list
 import gleam/result
 import limits
 import mutable_dict
+import render
 
 /// A new global frame that binds the built-ins, ready for
 /// parser.parse_program to add a program's functions.
@@ -35,6 +36,12 @@ fn builtins() -> Bindings {
   dict.from_list([
     builtin("random", 2, builtin_random),
     builtin("abs", 1, builtin_abs),
+    // Trigonometry in fixed point: the language has no floats, so these
+    // return the sine and cosine scaled by 1000. Dividing by 1000 after
+    // multiplying by a radius turns an angle into a coordinate, which is what
+    // lets user code place things around a circle.
+    trig("sin", render.sin_degrees),
+    trig("cos", render.cos_degrees),
     builtin("==", 2, builtin_eq),
     builtin("!=", 2, builtin_not_eq),
     // The parser only calls these once it has evaluated the left side to decide
@@ -221,6 +228,16 @@ fn builtin_random(args: List(Value)) -> Result(Value, EvalError) {
 }
 
 // Absolute value of an integer.
+// sin and cos share everything but which function they call.
+fn trig(name: String, op: fn(Int) -> Int) -> #(String, Value) {
+  builtin(name, 1, fn(args) {
+    case args {
+      [VInt(degrees)] -> Ok(VInt(op(degrees)))
+      _ -> expects(name, "one int")
+    }
+  })
+}
+
 fn builtin_abs(args: List(Value)) -> Result(Value, EvalError) {
   case args {
     [VInt(n)] -> Ok(VInt(int.absolute_value(n)))

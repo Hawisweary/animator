@@ -19,6 +19,7 @@ import {
 } from "./gleam.mjs";
 import * as $limits from "./limits.mjs";
 import * as $mutable_dict from "./mutable_dict.mjs";
+import * as $render from "./render.mjs";
 
 function expects(name, what) {
   return new Error(new TypeError((name + " expects ") + what));
@@ -429,6 +430,28 @@ function builtin_eq(args) {
   }
 }
 
+function trig(name, op) {
+  return builtin(
+    name,
+    1,
+    (args) => {
+      if (args instanceof $Empty) {
+        return expects(name, "one int");
+      } else if (args.tail instanceof $Empty) {
+        let $ = args.head;
+        if ($ instanceof VInt) {
+          let degrees = $[0];
+          return new Ok(new VInt(op(degrees)));
+        } else {
+          return expects(name, "one int");
+        }
+      } else {
+        return expects(name, "one int");
+      }
+    },
+  );
+}
+
 function builtin_abs(args) {
   if (args instanceof $Empty) {
     return expects("abs", "one int");
@@ -490,32 +513,47 @@ function builtins() {
       listPrepend(
         builtin("abs", 1, builtin_abs),
         listPrepend(
-          builtin("==", 2, builtin_eq),
+          trig("sin", $render.sin_degrees),
           listPrepend(
-            builtin("!=", 2, builtin_not_eq),
+            trig("cos", $render.cos_degrees),
             listPrepend(
-              bool_op("&&", (x, y) => { return x && y; }),
+              builtin("==", 2, builtin_eq),
               listPrepend(
-                bool_op("||", (x, y) => { return x || y; }),
+                builtin("!=", 2, builtin_not_eq),
                 listPrepend(
-                  int_op("+", (x, y) => { return x + y; }),
+                  bool_op("&&", (x, y) => { return x && y; }),
                   listPrepend(
-                    int_op("-", (x, y) => { return x - y; }),
+                    bool_op("||", (x, y) => { return x || y; }),
                     listPrepend(
-                      int_op("*", (x, y) => { return x * y; }),
+                      int_op("+", (x, y) => { return x + y; }),
                       listPrepend(
-                        int_op("/", (x, y) => { return divideInt(x, y); }),
+                        int_op("-", (x, y) => { return x - y; }),
                         listPrepend(
-                          int_op("%", (x, y) => { return remainderInt(x, y); }),
+                          int_op("*", (x, y) => { return x * y; }),
                           listPrepend(
-                            int_cmp("<", (x, y) => { return x < y; }),
+                            int_op("/", (x, y) => { return divideInt(x, y); }),
                             listPrepend(
-                              int_cmp(">", (x, y) => { return x > y; }),
+                              int_op(
+                                "%",
+                                (x, y) => { return remainderInt(x, y); },
+                              ),
                               listPrepend(
-                                int_cmp("<=", (x, y) => { return x <= y; }),
+                                int_cmp("<", (x, y) => { return x < y; }),
                                 listPrepend(
-                                  int_cmp(">=", (x, y) => { return x >= y; }),
-                                  $list.append(constructors(), list_builtins()),
+                                  int_cmp(">", (x, y) => { return x > y; }),
+                                  listPrepend(
+                                    int_cmp("<=", (x, y) => { return x <= y; }),
+                                    listPrepend(
+                                      int_cmp(
+                                        ">=",
+                                        (x, y) => { return x >= y; },
+                                      ),
+                                      $list.append(
+                                        constructors(),
+                                        list_builtins(),
+                                      ),
+                                    ),
+                                  ),
                                 ),
                               ),
                             ),

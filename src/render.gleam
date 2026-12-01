@@ -1,5 +1,6 @@
 //// Convert each shape into a list of points called a RenderPath.
 
+import gleam/float
 import gleam/int
 import shape.{
   type Path, type Point, Arc, Circle, ColorLine, Curve, Line, Point, Polygon,
@@ -115,6 +116,30 @@ fn cos(radians: Float) -> Float
 
 @external(javascript, "./math_ffi.mjs", "sin")
 fn sin(radians: Float) -> Float
+
+// ── Fixed-point trigonometry for the draw language ──────────────────────────
+//
+// The mini-language has no floats, so these scale by 1000: user code writes
+// radius * cos(angle) / 1000 to turn an angle into a coordinate. builtins.gleam
+// binds them as the language's cos and sin.
+
+/// The cosine of an angle in degrees, scaled by 1000 and rounded.
+pub fn cos_degrees(degrees: Int) -> Int {
+  scaled(cos(radians(degrees)))
+}
+
+/// The sine of an angle in degrees, scaled by 1000 and rounded.
+pub fn sin_degrees(degrees: Int) -> Int {
+  scaled(sin(radians(degrees)))
+}
+
+fn radians(degrees: Int) -> Float {
+  int.to_float(degrees) *. pi /. 180.0
+}
+
+fn scaled(x: Float) -> Int {
+  float.round(x *. 1000.0)
+}
 
 // How finely an arc is sampled: about one segment every 6 degrees, so a short
 // arc doesn't pay for a whole circle's worth of points, and even a sliver gets

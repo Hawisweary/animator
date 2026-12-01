@@ -76,6 +76,14 @@ fn functions() -> List(RefEntry) {
     RefEntry("random(min: Int, max: Int) -> Int", "a random int in [min, max)"),
     RefEntry("abs(n: Int) -> Int", "the absolute value of `n`"),
     RefEntry(
+      "cos(degrees: Int) -> Int",
+      "the cosine of an angle, times 1000: `x + r * cos(a) / 1000` steps `r` away from `x` at angle `a`",
+    ),
+    RefEntry(
+      "sin(degrees: Int) -> Int",
+      "the sine of an angle, times 1000 (see cos)",
+    ),
+    RefEntry(
       "Point(x: Int, y: Int)",
       "a point on the canvas: (0, 0) is the center, x and y run from -500 to 500, and y grows downward",
     ),
