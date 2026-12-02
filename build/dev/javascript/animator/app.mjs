@@ -166,7 +166,7 @@ export const video_url = "https://drive.google.com/file/d/1FKRvaJ5qbXy9T6HtqXqyz
 /**
  * Set to True if you would like your video included in the course gallery.
  */
-export const include_video_in_gallery = false;
+export const include_video_in_gallery = true;
 
 export function init(_) {
   let library = $data.load();
@@ -668,10 +668,10 @@ export function main() {
       "Pattern match failed, no pattern matched the value.",
       {
         value: $,
-        start: 13215,
-        end: 13264,
-        pattern_start: 13226,
-        pattern_end: 13231
+        start: 13214,
+        end: 13263,
+        pattern_start: 13225,
+        pattern_end: 13230
       }
     )
   }

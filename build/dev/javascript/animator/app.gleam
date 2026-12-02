@@ -32,7 +32,7 @@ pub const include_app_in_gallery = True
 pub const video_url = "https://drive.google.com/file/d/1FKRvaJ5qbXy9T6HtqXqyzmuIXEd_1Joy/view?usp=sharing"
 
 /// Set to True if you would like your video included in the course gallery.
-pub const include_video_in_gallery = False
+pub const include_video_in_gallery = True
 
 /// The code a brand-new drawing starts with.
 const default_code = "fn draw(shape_slider: Int) -> List(Path) {\n  [Path(Line(Point(0, 0), Point(100, 100)), 0, 10, 2)]\n}\n"
