@@ -161,7 +161,7 @@ export const include_app_in_gallery = true;
 /**
  * A link to your video from Problem 14, which anyone with the link can watch.
  */
-export const video_url = "";
+export const video_url = "https://drive.google.com/file/d/1FKRvaJ5qbXy9T6HtqXqyzmuIXEd_1Joy/view?usp=sharing";
 
 /**
  * Set to True if you would like your video included in the course gallery.
@@ -668,10 +668,10 @@ export function main() {
       "Pattern match failed, no pattern matched the value.",
       {
         value: $,
-        start: 13133,
-        end: 13182,
-        pattern_start: 13144,
-        pattern_end: 13149
+        start: 13215,
+        end: 13264,
+        pattern_start: 13226,
+        pattern_end: 13231
       }
     )
   }
